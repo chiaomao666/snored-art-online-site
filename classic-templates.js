@@ -116,15 +116,22 @@ function unique(params){
  const kills=Number.isSafeInteger(nums.UNIQUE_KILLS)&&nums.UNIQUE_KILLS>0?nums.UNIQUE_KILLS:null;
  const req=Number.isFinite(nums.UNIQUE_SKILL_REQ)&&nums.UNIQUE_SKILL_REQ>0?nums.UNIQUE_SKILL_REQ:null;
  main.innerHTML=intro('DATABASE / UNIQUE SKILLS','獨特技能與修行條件','八種流派的取得流程、修行要求與已確認效果。','<a class="button secondary" href="#skills">普通攻擊與增益技能 →</a>')+
- '<div class="notice"><strong>修行訓練需求已取得。</strong>完整被動倍率、獨特劍技數值與專屬分支仍需遊戲回傳；未公開的數字不沿用舊版，也不視為 0。</div>'+
+ '<div class="notice"><strong>天賦等級與技能熟練度分開計算。</strong>已補入部分流派的被動與專屬招式；「畫面倍率／冷卻」為所見數值，可能包含角色效果。未提供的等級與數值不推算，分支預覽不代表已點滿。</div>'+
  '<div class="filters"><select id="unique-style" aria-label="獨特技能流派"><option value="all">全部流派</option>'+Object.entries(styles).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')+'</select></div><div class="unique-grid" id="unique-results"></div>';
  if(styles[params.get('id')])$('unique-style').value=params.get('id');
+ function displaySkill(x){
+  const title=x.name||x.effectLabel;
+  const label=r=>(r.talentRank?'天賦 '+r.talentRank+'/'+r.talentMax:'天賦等級未提供')+(r.preview?'（下一級預覽）':'');
+  return '<section class="unique-observed-skill"><h4>'+esc(title)+'</h4>'+(x.desc?'<p>'+esc(x.desc)+'</p>':'')+'<div class="tag-row">'+(x.attributes||[]).map(a=>tag(a)).join('')+'</div>'+table(['天賦等級','熟練度','畫面倍率','畫面冷卻','節點被動'],(x.readings||[]).map(r=>'<tr><td>'+esc(label(r))+'</td><td>'+(r.masteryLevel?'Lv'+r.masteryLevel:'未提供')+'</td><td>×'+nf(r.multiplier)+'</td><td>'+nf(r.cooldownSeconds)+' 秒</td><td>'+esc(r.passive||'未提供')+'</td></tr>').join(''))+'</section>';
+ }
+ function displayBranch(x){return '<li><strong>'+esc(x.name||x.effectLabel)+'</strong> · 第 '+x.confirmedRank+'/'+x.maxRank+' 級'+(x.preview?'預覽':'')+(x.desc?'<p>'+esc(x.desc)+'</p>':'')+'<ul>'+x.effects.map(e=>'<li>'+esc(e)+'</li>').join('')+'</ul></li>';}
  function render(){const style=$('unique-style').value;
   $('unique-results').innerHTML=Object.entries(D.uniqueNames).filter(([k])=>style==='all'||k===style).map(([k,name])=>{
    const q=D.uniqueQuests[k],required=req?D.skills.filter(x=>x.style===k&&!x.signature&&x.reqLevel<=req):[];
    const training=(kills?'使用'+styles[k]+'擊倒 '+nf(kills)+' 隻怪物':'擊倒數門檻尚未回傳')+(req?'，並習得下列 '+required.length+' 招普通劍技，全部練到熟練度 Lv10（技能由天賦樹開放）。':'。');
    const step=x=>x.goal?.kind==='train'?esc(training):goalText(x.goal);
-   const effectLines=guide.effects?.[k]||[],desc=text(data.descriptions?.[k]);
+   const display=guide.displays?.[k]||{},observedSkills=display.skills||[],observedBranches=observedSkills.flatMap(x=>x.branches||[]);
+   const effectLines=display.passives?.length?[]:guide.effects?.[k]||[],desc=text(data.descriptions?.[k]);
    const skills=(data.skills||[]).filter(x=>x.style===k),buffs=(data.buffs||[]).filter(x=>x.style===k),perks=(data.perks||[]).filter(x=>x.style===k),branches=(data.branches||[]).filter(x=>skills.some(v=>v.id===x.skill));
    const row=x=>'<li><strong>'+esc(text(x.name)||x.id||'名稱未公開')+'</strong>'+(text(x.desc)?'：'+esc(text(x.desc)):'')+'</li>';
    const received=[...buffs,...perks];
@@ -133,7 +140,8 @@ function unique(params){
     '<h3>修行要求</h3><p class="unique-text">'+esc(training)+'</p>'+(required.length?'<details><summary>需要練滿的 '+required.length+' 招劍技</summary><ul>'+required.map(x=>'<li>'+esc(text(x.name))+'</li>').join('')+'</ul></details>':'')+
     '<p class="section-note">'+esc(guide.training||'')+'</p><h3>啟用與效果</h3><p class="unique-text">'+esc(guide.activation||'')+'</p>'+
     (desc&&known(desc)?'<p class="unique-text">'+esc(desc)+'</p>':'')+(effectLines.length?'<ul>'+effectLines.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+
-    '<h3>專屬劍技</h3>'+(skills.length?'<ul>'+skills.map(row).join('')+'</ul>':'<p class="unique-text">這份資料尚未回傳本流派的專屬劍技定義，名稱、倍率與冷卻無法確認。</p>')+(received.length?'<h3>專屬增益與被動</h3><ul>'+received.map(row).join('')+'</ul>':'')+'<h3>專屬分支</h3>'+(branches.length?'<ul>'+branches.map(row).join('')+'</ul>':'<p class="unique-text">專屬分支尚未回傳。</p>')+'</article>';
+    (display.passives?.length?'<ul>'+display.passives.map(x=>'<li><strong>'+esc(x.label)+'</strong>：'+x.effects.map(esc).join('；')+'</li>').join('')+'</ul>':'')+
+    '<h3>專屬劍技</h3>'+(skills.length?'<ul>'+skills.map(row).join('')+'</ul>':'')+observedSkills.map(displaySkill).join('')+(!skills.length&&!observedSkills.length?'<p class="unique-text">本流派的專屬劍技數值尚未提供。</p>':'')+(received.length?'<h3>專屬增益與被動</h3><ul>'+received.map(row).join('')+'</ul>':'')+'<h3>專屬分支</h3>'+(branches.length?'<ul>'+branches.map(row).join('')+'</ul>':'')+(observedBranches.length?'<ul>'+observedBranches.map(displayBranch).join('')+'</ul><p class="section-note">僅列已顯示的分支第 1 級預覽，第 2、3 級效果未提供。</p>':'')+(!branches.length&&!observedBranches.length?'<p class="unique-text">專屬分支尚未提供。</p>':'')+'</article>';
   }).join('');
  }
  $('unique-style').oninput=render;render();
