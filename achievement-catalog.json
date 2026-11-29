@@ -11,7 +11,7 @@
     "fun": 24
   },
   "total": 479,
-  "hidden": 7,
+  "hidden": 5,
   "entries": [
     {
       "id": "fine-t1",
@@ -12996,42 +12996,6 @@
       "rewardText": null
     },
     {
-      "id": "fun-seize",
-      "aliases": [],
-      "name": "未公開成就",
-      "desc": "",
-      "cat": "fun",
-      "floor": null,
-      "hidden": true,
-      "target": null,
-      "parts": [],
-      "title": null,
-      "titleName": null,
-      "stat": null,
-      "value": null,
-      "displayBonus": null,
-      "displayValue": null,
-      "rewardText": null
-    },
-    {
-      "id": "fun-miasma40",
-      "aliases": [],
-      "name": "未公開成就",
-      "desc": "",
-      "cat": "fun",
-      "floor": null,
-      "hidden": true,
-      "target": null,
-      "parts": [],
-      "title": null,
-      "titleName": null,
-      "stat": null,
-      "value": null,
-      "displayBonus": null,
-      "displayValue": null,
-      "rewardText": null
-    },
-    {
       "id": "fun-death10",
       "aliases": [],
       "name": "生命之悲的熟面孔",
@@ -13223,6 +13187,25 @@
       "rewardText": "稱號「第一次說再見」"
     },
     {
+      "id": "fun-seize",
+      "aliases": [],
+      "name": "莊家殺手",
+      "desc": "坐在桌上，讓莊家輸到被卡西娜接手。",
+      "cat": "fun",
+      "floor": null,
+      "hidden": false,
+      "target": null,
+      "parts": [],
+      "title": "fun-seize",
+      "titleName": "莊家殺手",
+      "stat": null,
+      "value": null,
+      "displayBonus": null,
+      "displayValue": null,
+      "rewardText": "稱號「莊家殺手」",
+      "definitionPrecision": "game-display"
+    },
+    {
       "id": "fun-sweep",
       "aliases": [],
       "name": "通殺",
@@ -13276,6 +13259,25 @@
       "displayBonus": null,
       "displayValue": null,
       "rewardText": "稱號「瘴氣品鑑師」"
+    },
+    {
+      "id": "fun-miasma40",
+      "aliases": [],
+      "name": "瘴氣原住民",
+      "desc": "在秘境裡撐到瘴氣 40 層。",
+      "cat": "fun",
+      "floor": null,
+      "hidden": false,
+      "target": 40,
+      "parts": [],
+      "title": "fun-miasma40",
+      "titleName": "瘴氣原住民",
+      "stat": null,
+      "value": null,
+      "displayBonus": null,
+      "displayValue": null,
+      "rewardText": "稱號「瘴氣原住民」",
+      "definitionPrecision": "game-display"
     },
     {
       "id": "fun-bc-both",
