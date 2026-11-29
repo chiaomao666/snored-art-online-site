@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated": "2026-11-29",
+  "updated": "2026-11-30",
   "source": "websocket-ach-list",
   "asset": "main-CW2JVFOq.js",
   "precision": "server-json",
@@ -11,7 +11,7 @@
     "fun": 24
   },
   "total": 479,
-  "hidden": 8,
+  "hidden": 7,
   "entries": [
     {
       "id": "fine-t1",
@@ -12941,6 +12941,25 @@
       "definitionPrecision": "game-display"
     },
     {
+      "id": "fun-hands1000",
+      "aliases": [],
+      "name": "卡西娜的地縛靈",
+      "desc": "在卡西娜打了一千手。",
+      "cat": "fun",
+      "floor": null,
+      "hidden": false,
+      "target": 1000,
+      "parts": [],
+      "title": "fun-hands1000",
+      "titleName": "卡西娜的地縛靈",
+      "stat": null,
+      "value": null,
+      "displayBonus": null,
+      "displayValue": null,
+      "rewardText": "稱號「卡西娜的地縛靈」",
+      "definitionPrecision": "game-display"
+    },
+    {
       "id": "fun-death200",
       "aliases": [],
       "name": "未公開成就",
@@ -12960,24 +12979,6 @@
     },
     {
       "id": "fun-bj100",
-      "aliases": [],
-      "name": "未公開成就",
-      "desc": "",
-      "cat": "fun",
-      "floor": null,
-      "hidden": true,
-      "target": null,
-      "parts": [],
-      "title": null,
-      "titleName": null,
-      "stat": null,
-      "value": null,
-      "displayBonus": null,
-      "displayValue": null,
-      "rewardText": null
-    },
-    {
-      "id": "fun-hands1000",
       "aliases": [],
       "name": "未公開成就",
       "desc": "",
