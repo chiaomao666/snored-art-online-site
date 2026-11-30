@@ -30,10 +30,10 @@ for(const f of ['current-runtime.js','current-site.js','build-engine.js','classi
 const manifest=JSON.parse(fs.readFileSync(path.join(__dirname,'current-manifest.json')));assert.equal(manifest.counts.talentNodes,D.talentNodes.length);
 
 const server=require('./server-guide-data.json');assert.equal(server.format,'sao-public-guide-v1');assert.equal(achievementCatalog.precision,'server-json');assert.equal(achievementCatalog.entries.find(x=>x.id==='set-t1').value,.00051);assert.equal(achievementCatalog.entries.find(x=>x.id==='armory-t1').parts.length,7);
-const coverage=require('./server-guide-overlay.js').apply(G,server);assert.equal(coverage.beasts,88);assert.equal(coverage.bosses,11);assert.equal(coverage.floorDrops,23);assert.equal(D.monsters.find(x=>x.id==='f4-c').stats.maxHp,70);assert.equal(D.monsters.find(x=>x.id==='f4-c').stats.atk,undefined);assert.equal(D.monsters.find(x=>x.id==='f1-boar').exp,null);assert.equal(D.items.find(x=>x.id==='story-plank').name.zh,'咬爛的船板');assert.equal(G.getParameters().talentRefundCol,20);assert.equal(D.serverTitles.elfFriend.name.zh,'驚靈之友');
+const coverage=require('./server-guide-overlay.js').apply(G,server);assert.equal(coverage.beasts,101);assert.equal(coverage.bosses,11);assert.equal(coverage.floorDrops,27);assert.equal(D.monsters.find(x=>x.id==='f4-c').stats.maxHp,70);assert.equal(D.monsters.find(x=>x.id==='f4-c').stats.atk,undefined);assert.equal(D.monsters.find(x=>x.id==='f1-boar').exp,null);assert.equal(D.items.find(x=>x.id==='story-plank').name.zh,'咬爛的船板');assert.equal(G.getParameters().talentRefundCol,20);assert.equal(D.serverTitles.elfFriend.name.zh,'驚靈之友');
 for(const f of ['server-guide-data.js','server-guide-overlay.js'])new vm.Script(fs.readFileSync(path.join(__dirname,f),'utf8'));
 assert.equal(D.items.length,9498);assert.equal(D.items.filter(x=>x.kind==='equipment').length,3102);assert.equal(D.monsters.length,1015);assert.equal(D.areas.length,605);
-assert.equal(coverage.observedHp,243);assert.equal(coverage.dropSources,15194);assert.equal(coverage.monsterSkills,580);
+assert.equal(coverage.observedHp,244);assert.equal(coverage.dropSources,15194);assert.equal(coverage.monsterSkills,580);
 assert.equal(coverage.legacyMonsters,300);assert.equal(coverage.legacyDropEntries,6046);assert.equal(D.monsters.find(x=>x.id==='f1-boar').legacyReference,undefined);assert.deepEqual(D.monsters.find(x=>x.id==='f1-boar').observedMaxHp,server.data.observedHp['f1-boar']);assert.equal(D.monsters.find(x=>x.id==='f4-c').legacyReference,undefined);assert.equal(D.monsters.find(x=>x.id==='f8-a').legacyReference,undefined);assert.equal(D.monsters.find(x=>x.id==='wb-jack').legacyReference,undefined);
 assert.equal(new Set(server.data.observedDrops.map(x=>x.itemId+'|'+x.monsterId)).size,15194);
 // A drop ID alone is evidence of a source, not an equipment definition.
@@ -141,3 +141,6 @@ for(const id of ['fun-bc-tie10','fun-bc-pairs','fun-bc-both'])assert.equal(achie
 // Player screenshot reveals the floor 25 first-clear survival title.
 const firstClear25=achievementCatalog.entries.find(x=>x.id==='fc-f25');assert.equal(firstClear25.name,'踩過巨仁的攻略組');assert.equal(firstClear25.desc,'第 25 層頭目第一次倒下的時候，活著。');assert.equal(firstClear25.floor,25);assert.equal(firstClear25.hidden,false);assert.equal(firstClear25.titleName,'踩過巨仁的攻略組');assert.equal(firstClear25.rewardText,'稱號「踩過巨仁的攻略組」');assert.equal(firstClear25.stat,null);assert.equal(firstClear25.value,null);for(const id of ['fc-f50','fc-f60','fc-f75'])assert.equal(achievementCatalog.entries.find(x=>x.id===id).hidden,true);
 require('./unique-guide-checks.cjs');
+
+// Companion lore includes explicit monster base rewards; keep separate from kill logs.
+assert.equal(D.monsters.find(x=>x.id==='f65-s').exp,43862772);assert.equal(D.monsters.find(x=>x.id==='f65-s').stats.maxHp,36696);
