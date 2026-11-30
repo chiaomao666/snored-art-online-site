@@ -7,8 +7,8 @@ const guide=JSON.parse(fs.readFileSync(path.join(root,'server-guide-data.json'),
 require('./server-guide-overlay.js').apply(G,guide);
 const actual=G.getUniqueData();
 assert.equal(actual.params.UNIQUE_KILLS,3000);assert.equal(actual.params.UNIQUE_SKILL_REQ,45);
-assert.equal(actual.params.SMITH_ATK_MIN,undefined,'Absent passive amounts must remain unknown');
-assert.equal(actual.perks.length,0,'Ordinary talents are not unique perks');
+assert.equal(actual.params.SMITH_ATK_MIN,.12);assert.equal(actual.params.SMITH_ATK_MAX,.28);assert.equal(actual.params.SMITH_DEF,.15);assert.equal(actual.skills.length,2);assert.equal(actual.buffs.length,1);
+assert.equal(actual.perks.length,1);assert.equal(actual.perks[0].id,'maceMaxRes');assert.equal(guide.data.unique.branches.find(x=>x.path==='b').ranks[0].taunt,null,'Branch removes taunt; null must not be stripped');
 for(const style of Object.keys(G.catalog.uniqueNames)){
  const required=G.catalog.skills.filter(x=>x.style===style&&!x.signature&&x.reqLevel<=actual.params.UNIQUE_SKILL_REQ);
  assert.equal(required.length,6,style);assert(required.every(x=>x.reqLevel<=45));
@@ -28,8 +28,8 @@ const skill={id:'fixture-unique',style:'mace',signature:true,name:{zh:'測試獨
 const payload={unique:{skills:[skill],perks:[{id:'fixture-perk',style:'mace',name:{zh:'測試被動'},desc:{zh:'測試條件'}}],branches:[{skill:skill.id,path:'a',name:{zh:'測試分支'},desc:{zh:'測試說明'},ranks:[{hits:2},{hits:3},{hits:4}]}]}};
 G.applyGuideLore(payload);G.applyGuideLore(payload);
 const supplied=G.getUniqueData();
-assert.equal(supplied.skills.length,1);assert.equal(supplied.perks.length,1);assert.equal(supplied.branches.length,1);
-assert.equal(supplied.branches[0].mod({},2).hits,3);
+assert.equal(supplied.skills.length,actual.skills.length+1);assert.equal(supplied.perks.length,actual.perks.length+1);assert.equal(supplied.branches.length,actual.branches.length+1);
+assert.equal(supplied.branches.find(x=>x.skill==='fixture-unique').mod({},2).hits,3);
 const noShield={level:70,style:'sword',slots:{weapon:{id:'weapon-t1'},offhand:{id:'weapon-t1'}},dualWield:true};
 const without=G.calculate(noShield).stats,withTalent=G.calculate({...noShield,talents:{'pk:swordLoner':1}}).stats;
 assert(Math.abs(withTalent.crit-without.crit-.015)<1e-10);assert(Math.abs(withTalent.critDmg-without.critDmg-.05)<1e-10);
