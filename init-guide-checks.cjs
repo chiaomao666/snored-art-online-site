@@ -1,4 +1,9 @@
 const assert=require('node:assert/strict'),E=require('./init-guide-evidence.js');
+for(const name of ['...','穩穩的...','猛猛的…護手霜','???','精釀？？？'])assert.equal(E.publicName({zh:name}), '');
+assert.equal(E.publicName({zh:'穩穩的驚鋼輕假'}),'穩穩的驚鋼輕假');assert.equal(E.publicName('添石'),'添石');assert.equal(E.publicName(null),'');
+const unnamed=E.extract({stats:{drops:{'sturdy-light-t70':{'f65-g':1}}}});assert.equal(E.counts(unnamed).drops,1,'Missing names must not discard observed drops');
+const laterNames=E.extractMessage({t:'lore',hi:{t:{known:{zh:'完整名稱',en:'Known',ja:'既知'}},e:{'i:sturdy-light-t70':{name:'known'}}}});
+assert.deepEqual(E.combine([unnamed,laterNames]).data.observedDrops,unnamed.data.observedDrops,'Later translations retain the same observed item ID');
 const raw={name:'PRIVATE_CHARACTER',id:'PRIVATE_ID',token:'PRIVATE_TOKEN',inventory:{secret:99},stats:{drops:JSON.parse('{"ore":{"f1-boar":9,"f2-cow":0},"__proto__":{"f1-boar":1},"constructor":{"f1-boar":1}}'),foeSkills:{'f1-boar':['m-double','m-double'],constructor:['bad']}},enemies:[{monsterId:'f1-boar',maxHp:123,hp:12,atk:999}],log:[{key:'foeCharge',p:{m:{m:'f1-boar'},k:{k:'m-charge'}}},{key:'bossReport',p:{m:{m:'f1-boss'},r:JSON.stringify({loot:{PRIVATE_CHARACTER:['named-drop']}})}}]};
 const evidence=E.extract(raw),text=JSON.stringify(evidence);for(const secret of ['PRIVATE_CHARACTER','PRIVATE_ID','PRIVATE_TOKEN','inventory','atk','constructor','__proto__'])assert(!text.includes(secret),secret);
 assert.deepEqual(E.counts(evidence),{drops:2,skills:2,hp:1});assert(evidence.data.observedDrops.some(x=>x.monsterId==='f1-boss'&&x.itemId==='named-drop'));

@@ -3,7 +3,7 @@
 const G=window.SAOCurrent,D=G.catalog,$=id=>document.getElementById(id),main=$('main-content');
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nf=n=>Number(n).toLocaleString('zh-TW',{maximumFractionDigits:2}),pct=n=>nf(n*100)+'%';
-const known=x=>typeof x==='string'&&x.trim()&&!['...','…','？？？','???'].includes(x.trim());
+const known=x=>typeof x==='string'&&x.trim()&&!/(?:\.{3}|…|[?？]{2})/.test(x);
 const text=x=>typeof x==='string'?x:x?.zh||'';
 const named=(x,fallback='名稱待補')=>known(text(x?.name))?text(x.name):fallback+(x?.id?' · '+x.id:'');
 const items=new Map(D.items.map(x=>[x.id,x])),mobs=new Map(D.monsters.map(x=>[x.id,x])),areas=new Map(D.areas.map(x=>[x.id,x]));

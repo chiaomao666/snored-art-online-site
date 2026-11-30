@@ -5,6 +5,9 @@
  const isRetired=x=>retired.has(x)||typeof x==='string'&&/^mat-f\d+-/.test(x);
  const id=x=>typeof x==='string'&&/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$/.test(x)&&!Object.hasOwn(Object.prototype,x)&&x!=='prototype';
  const entries=x=>x&&typeof x==='object'&&!Array.isArray(x)?Object.entries(x):[];
+ // Generated variants can retain placeholders inside an otherwise real prefix.
+ // A drop ID is valid evidence even when its translated name has not arrived.
+ function publicName(value){const text=typeof value==='string'?value:value?.zh;return typeof text==='string'&&text.trim()&&!/(?:\.{3}|…|[?？]{2})/.test(text)?text:'';}
 
  const publicFields=['items','hi','skills','skillNames','says','beasts','bosses','floorDrops','unique','hints','space','granny','fwb','storyTexts','params','recipes'];
  const privateKeys=new Set(['__proto__','prototype','constructor','token','password','authorization','account','player','inventory','equipment','gear','chat','log','ax']);
@@ -85,13 +88,13 @@
   // Existing equipment views retain this Map by reference; add sources to it.
   root?.SAORefreshGuideCatalogue?.();
   const sources=root?.SAOCurrentSite?.sourceIndex;
-  if(sources)for(const row of normalize(value).data.observedDrops){const list=sources.get(row.itemId)||[],key='observed:'+row.monsterId,monster=D.monsters.find(m=>m.id===row.monsterId),name=typeof monster?.name==='string'?monster.name:monster?.name?.zh;if(!list.some(x=>x.key===key))list.push({key,kind:D.floors.some(f=>f.bossId===row.monsterId)?'boss':'monster',page:'monsters',id:row.monsterId,label:(name&&name!=='...'?name:row.monsterId)+'掉落（機率未提供）'});sources.set(row.itemId,list)}
+  if(sources)for(const row of normalize(value).data.observedDrops){const list=sources.get(row.itemId)||[],key='observed:'+row.monsterId,monster=D.monsters.find(m=>m.id===row.monsterId),name=publicName(monster?.name);if(!list.some(x=>x.key===key))list.push({key,kind:D.floors.some(f=>f.bossId===row.monsterId)?'boss':'monster',page:'monsters',id:row.monsterId,label:(name||row.monsterId)+'掉落（機率未提供）'});sources.set(row.itemId,list)}
   return counts(value);
  }
  function read(){try{const value=JSON.parse(root.localStorage.getItem(storageKey)||'null');return value?.format===format?normalize(value):normalize(null)}catch{return normalize(null)}}
  function save(value){const next=combine([read(),value]);root.localStorage.setItem(storageKey,JSON.stringify(next));return next}
  function clear(){root.localStorage.removeItem(storageKey)}
- const api={format,normalize,combine,extract,extractInit,extractMessage,difference,counts,detailCounts,rewardCount,merge,apply,read,save,clear};
+ const api={format,publicName,normalize,combine,extract,extractInit,extractMessage,difference,counts,detailCounts,rewardCount,merge,apply,read,save,clear};
  if(typeof module==='object')module.exports=api;
  if(root){root.SAOInitGuide=api;if(root.SAOCurrent)apply(root.SAOCurrent,read())}
 })(typeof window==='object'?window:null);
