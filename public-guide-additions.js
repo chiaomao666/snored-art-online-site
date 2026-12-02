@@ -2,6 +2,31 @@
 (()=>{'use strict';
  const D=window.SAOCurrent.catalog,esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const text=x=>typeof x==='string'?x:x?.zh||'',nf=x=>Number(x).toLocaleString('zh-TW');
+ function rankingRules(main){
+  if(main.querySelector('[data-ranking-rules]'))return;
+  const sections=[
+   ['等級榜',[
+    ['排名','依角色等級排序；同等級時，先升到該等級的角色在前。'],
+    ['稱號','前 10 名取得「藏壽組」。']
+   ]],
+   ['攻略榜',[
+    ['分數','參與全服首殺可得分；樓層越高，分數越高；首次出現新機制的樓層分數更高。'],
+    ['累積','依帳號累積，以前角色參與首殺的紀錄也計入。'],
+    ['職業','可篩選特定職業參與的首殺紀錄。'],
+    ['同分排序','先比參與場數，再比誰先達到。'],
+    ['稱號','前 100 名取得「攻略組」。']
+   ]],
+   ['雙榜稱號',[
+    ['條件','等級榜與攻略榜同時位於前 10 名；稱號名稱尚未公開。']
+   ]],
+   ['其他排行',[
+    ['死亡榜','依帳號倒下過的角色數排序。'],
+    ['公會排行','先比公會等級，同等級比聲望，再比公會經驗。'],
+    ['榮譽榜','每層頭目全服首次被打倒的那一場，所有參戰者都列入。']
+   ]]
+  ];
+  main.insertAdjacentHTML('beforeend',`<section class="panel" data-ranking-rules id="ranking-rules"><h2>排行規則與稱號</h2>${sections.map(([title,rows])=>`<h3>${esc(title)}</h3><div class="table-wrap"><table><thead><tr><th scope="col">項目</th><th scope="col">規則</th></tr></thead><tbody>${rows.map(([label,rule])=>`<tr><th scope="row">${esc(label)}</th><td>${esc(rule)}</td></tr>`).join('')}</tbody></table></div>`).join('')}<p>稱號只給活著的角色，會隨排名自動授予；掉出門檻就會收回。</p><p>「攻略組」依帳號計算：角色倒下後，同帳號的新角色只要仍符合前 100 名的條件，就照樣取得。「藏壽組」與雙榜稱號跟隨角色，角色倒下便失去。</p></section>`);
+ }
  function recipes(main){
   if(main.querySelector('[data-fuse-recipes]'))return;
   const rows=D.serverGuide?.recipes||[];if(!rows.length)return;
@@ -20,7 +45,7 @@
    return;
   }
   if(page==='systems'){
-   const main=document.getElementById('main-content');recipes(main);if(main.querySelector('[data-current-mechanics]'))return;
+   const main=document.getElementById('main-content');rankingRules(main);recipes(main);if(main.querySelector('[data-current-mechanics]'))return;
    const caps=D.serverGuide?.mechanics?.softCaps;
    if(caps){
     const names={dmgTaken:'減傷',ailRes:'異常抗性',cdr:'冷卻縮減',armorPen:'穿透',evade:'迴避'};
