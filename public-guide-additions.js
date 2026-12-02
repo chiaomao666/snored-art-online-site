@@ -17,7 +17,7 @@
     ['稱號','前 100 名取得「攻略組」。']
    ]],
    ['雙榜稱號',[
-    ['條件','等級榜與攻略榜同時位於前 10 名；稱號名稱尚未公開。']
+    ['條件','等級榜與攻略榜同時位於前 10 名，可取得「攻略之鬼」。']
    ]],
    ['其他排行',[
     ['死亡榜','依帳號倒下過的角色數排序。'],
@@ -25,7 +25,7 @@
     ['榮譽榜','每層頭目全服首次被打倒的那一場，所有參戰者都列入。']
    ]]
   ];
-  main.insertAdjacentHTML('beforeend',`<section class="panel" data-ranking-rules id="ranking-rules"><h2>排行規則與稱號</h2>${sections.map(([title,rows])=>`<h3>${esc(title)}</h3><div class="table-wrap"><table><thead><tr><th scope="col">項目</th><th scope="col">規則</th></tr></thead><tbody>${rows.map(([label,rule])=>`<tr><th scope="row">${esc(label)}</th><td>${esc(rule)}</td></tr>`).join('')}</tbody></table></div>`).join('')}<p>稱號只給活著的角色，會隨排名自動授予；掉出門檻就會收回。</p><p>「攻略組」依帳號計算：角色倒下後，同帳號的新角色只要仍符合前 100 名的條件，就照樣取得。「藏壽組」與雙榜稱號跟隨角色，角色倒下便失去。</p></section>`);
+  main.insertAdjacentHTML('beforeend',`<section class="panel" data-ranking-rules id="ranking-rules"><h2>排行規則與稱號</h2>${sections.map(([title,rows])=>`<h3>${esc(title)}</h3><div class="table-wrap"><table><thead><tr><th scope="col">項目</th><th scope="col">規則</th></tr></thead><tbody>${rows.map(([label,rule])=>`<tr><th scope="row">${esc(label)}</th><td>${esc(rule)}</td></tr>`).join('')}</tbody></table></div>`).join('')}<p>稱號只給活著的角色，會隨排名自動授予；掉出門檻就會收回。</p><p>「攻略組」依帳號計算：角色倒下後，同帳號的新角色只要仍符合前 100 名的條件，就照樣取得。「藏壽組」與「攻略之鬼」跟隨角色，角色倒下便失去。</p></section>`);
  }
  function recipes(main){
   if(main.querySelector('[data-fuse-recipes]'))return;
@@ -52,7 +52,7 @@
     const table=[...main.querySelectorAll('table')].find(t=>t.querySelector('thead')?.textContent.includes('基本上限'));
     if(table){table.dataset.softCaps='';table.querySelector('thead').innerHTML='<tr><th>項目</th><th>遞減起點</th><th>逐漸逼近的極限</th></tr>';table.querySelector('tbody').innerHTML=Object.entries(caps).filter(([k,v])=>names[k]&&Array.isArray(v)&&v.length===2&&v.every(Number.isFinite)).map(([k,[from,to]])=>`<tr><td>${names[k]}</td><td>${from*100}%</td><td>${to*100}%</td></tr>`).join('')+['斬擊抗性','突刺抗性','打擊抗性','龍族抗性'].map(name=>`<tr><td>${name}</td><td colspan="2">基本上限 70%</td></tr>`).join('');}
    }
-   const rows=D.serverGuide?.mechanics?.rules||[];if(rows.length)main.querySelector('.page-intro')?.insertAdjacentHTML('afterend',`<div class="v2-cards" data-current-mechanics>${rows.map(x=>`<section class="panel"><h2>${esc(x.title)}</h2>${x.lines.map(line=>`<p>${esc(line)}</p>`).join('')}</section>`).join('')}</div>`);
+   const rows=(D.serverGuide?.mechanics?.rules||[]).filter(x=>x.id!=='rankings');if(rows.length)main.querySelector('.page-intro')?.insertAdjacentHTML('afterend',`<div class="v2-cards" data-current-mechanics>${rows.map(x=>`<section class="panel"><h2>${esc(x.title)}</h2>${x.lines.map(line=>`<p>${esc(line)}</p>`).join('')}</section>`).join('')}</div>`);
    return;
   }
   if(page!=='quests')return;
