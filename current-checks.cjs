@@ -33,9 +33,9 @@ const server=require('./server-guide-data.json');assert.equal(server.format,'sao
 const coverage=require('./server-guide-overlay.js').apply(G,server);assert.equal(coverage.beasts,101);assert.equal(coverage.bosses,64);assert.equal(coverage.floorDrops,27);assert.equal(D.monsters.find(x=>x.id==='f4-c').stats.maxHp,70);assert.equal(D.monsters.find(x=>x.id==='f4-c').stats.atk,undefined);assert.equal(D.monsters.find(x=>x.id==='f1-boar').exp,null);assert.equal(D.items.find(x=>x.id==='story-plank').name.zh,'咬爛的船板');assert.equal(G.getParameters().talentRefundCol,20);assert.equal(D.serverTitles.elfFriend.name.zh,'驚靈之友');
 for(const f of ['server-guide-data.js','server-guide-overlay.js'])new vm.Script(fs.readFileSync(path.join(__dirname,f),'utf8'));
 assert.equal(D.items.length,9526);assert.equal(D.items.filter(x=>x.kind==='equipment').length,3114);assert.equal(D.monsters.length,1017);assert.equal(D.areas.length,605);
-assert.equal(coverage.observedHp,246);assert.equal(coverage.dropSources,16312);assert.equal(coverage.monsterSkills,635);
+assert.equal(coverage.observedHp,246);assert.equal(coverage.dropSources,16385);assert.equal(coverage.monsterSkills,640);
 assert.equal(coverage.legacyMonsters,300);assert.equal(coverage.legacyDropEntries,6046);assert.equal(D.monsters.find(x=>x.id==='f1-boar').legacyReference,undefined);assert.deepEqual(D.monsters.find(x=>x.id==='f1-boar').observedMaxHp,server.data.observedHp['f1-boar']);assert.equal(D.monsters.find(x=>x.id==='f4-c').legacyReference,undefined);assert.equal(D.monsters.find(x=>x.id==='f8-a').legacyReference,undefined);assert.equal(D.monsters.find(x=>x.id==='wb-jack').legacyReference,undefined);
-assert.equal(new Set(server.data.observedDrops.map(x=>x.itemId+'|'+x.monsterId)).size,16312);
+assert.equal(new Set(server.data.observedDrops.map(x=>x.itemId+'|'+x.monsterId)).size,16385);
 // A drop ID alone is evidence of a source, not an equipment definition.
 assert.deepEqual(server.data.unresolvedItemIds,[]);
 for(const row of server.data.observedDrops){assert(D.items.some(x=>x.id===row.itemId)||server.data.unresolvedItemIds.includes(row.itemId),row.itemId);assert(D.monsters.some(x=>x.id===row.monsterId),row.monsterId);assert.deepEqual(Object.keys(row).sort(),['itemId','monsterId']);}
@@ -44,7 +44,7 @@ assert.deepEqual(D.monsters.find(x=>x.id==='f8-a').observedMaxHp,[178]);assert.e
 assert.equal(D.monsters.find(x=>x.id==='fwb-f10').worldBoss,true);assert.equal(D.areas.find(x=>x.id==='f10-wb').worldBossId,'fwb-f10');assert(D.areas.find(x=>x.id==='f10-wilds').links.includes('f10-wb'));
 const aiBase=G.calculate({level:20}),aiGear=G.calculate({level:20,slots:{armor:{id:'ai-gpt'}}});assert.equal(aiGear.stats.def-aiBase.stats.def,11);assert.equal(aiGear.stats.maxHp-aiBase.stats.maxHp,59);
 const aiHands=G.calculate({level:20,slots:{hands:{id:'ai-cursor'}}}),aiRing=G.calculate({level:20,slots:{accessory:{id:'ai-midjourney'}}});assert.equal(aiHands.stats.agi-aiBase.stats.agi,2);assert.equal(aiRing.stats.agi-aiBase.stats.agi,2);assert(Math.abs(aiRing.stats.crit-aiBase.stats.crit-.025)<1e-10);
-const again=require('./server-guide-overlay.js').apply(G,server);assert.equal(again.dropSources,16312);assert.equal(D.items.length,9526);assert.equal(D.monsters.length,1017);assert.equal(D.areas.length,605);
+const again=require('./server-guide-overlay.js').apply(G,server);assert.equal(again.dropSources,16385);assert.equal(D.items.length,9526);assert.equal(D.monsters.length,1017);assert.equal(D.areas.length,605);
 assert.equal(server.asset,'main-CuYLwiav.js');
 assert.equal(achievementCatalog.entries.find(x=>x.id==='bossgear-f1').parts[0].bases.length,4);
 assert.equal(D.monsters.find(x=>x.id==='f10-a').exp,85);
@@ -118,7 +118,7 @@ const sweep=achievementCatalog.entries.find(x=>x.id==='fun-sweep');assert.equal(
 assert.equal(D.monsters.find(x=>x.id==='fwb-f35').name.zh,'雪怪叔叔');assert.equal(D.areas.find(x=>x.id==='f35-wb').worldBossId,'fwb-f35');assert(D.areas.find(x=>x.id==='f35-outskirts').links.includes('f35-wb'));for(const [id,name]of [['named-thunder','擂神之錘'],['named-crescent','收割者的月芽'],['named-heart','氓國將的心臟']])assert.equal(D.items.find(x=>x.id===id).name.zh,name);assert(materialRows.get('craft-fracture').sources.some(x=>x.kind==='recipe'&&x.label.includes('走石 ×3')));
 
 // Public catalogue supplement captured 2026-11-21; personal snapshots stay local.
-assert.equal(G.getParameters().maxOnline,1500);assert.equal(server.data.catalogue.storyTexts.s31.title.zh,'第三十八章　霧中的信');assert.equal(server.data.catalogue.hints['granny-envelope'].zh,'皺巴巴的紅包，阿嬤說拿去買糖吃。存了這麼多，回起司之鎮給阿嬤看看。');assert(server.data.observedHp['f35-s'].includes(7411));
+assert.equal(G.getParameters().maxOnline,1000);assert.equal(server.data.catalogue.storyTexts.s31.title.zh,'第三十八章　霧中的信');assert.equal(server.data.catalogue.hints['granny-envelope'].zh,'皺巴巴的紅包，阿嬤說拿去買糖吃。存了這麼多，回起司之鎮給阿嬤看看。');assert(server.data.observedHp['f35-s'].includes(7411));
 
 assert.equal(G.getParameters().skillXpRate,.33);assert.equal(G.getParameters().maxOnlineVip,3500);assert(server.data.observedHp['f35-t'].includes(3935));assert.equal(D.items.find(x=>x.id==='named-galeboots').name.zh,'急瘋之靴');assert.equal(D.items.find(x=>x.id==='named-musashi').bonus.def,102);assert(server.data.recipes.some(x=>JSON.stringify(x.in)===JSON.stringify({'craft-add':4,'ore-4':5})&&x.out.some(y=>y.id==='craft-add3'&&y.n===1)));assert(server.data.observedDrops.some(x=>x.itemId==='ai-perplexity'&&x.monsterId==='f35-t'));
 
@@ -154,3 +154,6 @@ assert.equal(D.items.find(x=>x.id==='named-slippers').name.zh,'阿嬤的藍白�
 assert.equal(G.getParameters().restExpBonus,.5);assert.equal(G.getParameters().restCapMs,28800000);assert.equal(G.getParameters().dummyCdMs,120000);assert.equal(G.getParameters().dummyFastCdMs,30000);
 for(const family of ['beast','bird','scale','plant','undead','human','construct']){assert.equal(materialRows.get('part-'+family).category,'part');assert.equal(materialRows.get('weird-'+family).category,'weird');assert(materialRows.get('weird-'+family).sources.some(x=>x.key==='kitchen:'+family));}
 assert.equal(achievementCatalog.entries.find(x=>x.id==='boss-f70').titleName,'骨龍的送葬者');
+
+// Additional public translations from the latest init.
+assert.equal(D.monsters.find(x=>x.id==='f72-a').name.zh,'黑色海星');assert.equal(D.chapters.find(x=>x.id==='s73').title.zh,'第八十六章　要塞的鑰匙');assert.equal(achievementCatalog.entries.find(x=>x.id==='boss-f75').titleName,'四分之三的生還者');assert.equal(D.serverTitles['fc-f75'].name.zh,'走到盡頭的攻略組');

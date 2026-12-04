@@ -12765,12 +12765,12 @@
       "target": 1,
       "parts": [],
       "title": "boss-f75",
-      "titleName": "...",
+      "titleName": "四分之三的生還者",
       "stat": "critDmg",
       "value": 0.01808,
       "displayBonus": "暴擊傷害 +1.808%",
       "displayValue": 0.01808,
-      "rewardText": "暴擊傷害 +1.808% · 稱號「...」"
+      "rewardText": "稱號「四分之三的生還者」"
     },
     {
       "id": "fc-f50",
