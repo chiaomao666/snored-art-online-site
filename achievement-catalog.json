@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated": "2026-11-30",
+  "updated": "2026-12-04",
   "source": "websocket-ach-list",
   "asset": "main-CW2JVFOq.js",
   "precision": "server-json",
@@ -11,7 +11,7 @@
     "fun": 24
   },
   "total": 479,
-  "hidden": 5,
+  "hidden": 4,
   "entries": [
     {
       "id": "fine-t1",
@@ -12775,20 +12775,21 @@
     {
       "id": "fc-f50",
       "aliases": [],
-      "name": "未公開成就",
-      "desc": "",
+      "name": "初見雙王的攻略組",
+      "desc": "第一次看見兩個頭目並肩站著，然後把它們都打倒了。",
       "cat": "boss",
-      "floor": null,
-      "hidden": true,
-      "target": null,
+      "floor": 50,
+      "hidden": false,
+      "target": 1,
       "parts": [],
       "title": null,
-      "titleName": null,
+      "titleName": "初見雙王的攻略組",
       "stat": null,
       "value": null,
       "displayBonus": null,
       "displayValue": null,
-      "rewardText": null
+      "rewardText": "稱號「初見雙王的攻略組」",
+      "definitionPrecision": "game-display"
     },
     {
       "id": "fc-f60",

@@ -30,8 +30,8 @@ function entries(D,achievements){
  }
  for(const [id,t]of Object.entries(server)){
   if(rows.has(id)||!/^fc-f\d+$/.test(id))continue;
-  const floor=Number(id.slice(4)),desc=text(t.desc);
-  put(id,{category:'firstClear',name:text(t.name),condition:known(desc)?desc:'參與第 '+floor+' 層頭目的全服首次擊倒。',links:[{page:'bosses',id:'f'+floor+'-boss',label:'第 '+floor+' 層頭目'}]});
+  const floor=Number(id.slice(4)),achievement=(achievements?.entries||[]).find(x=>x.id===id&&!x.hidden),desc=achievement?.desc||text(t.desc);
+  put(id,{category:'firstClear',name:text(t.name),condition:known(desc)?desc:'參與第 '+floor+' 層頭目的全服首次擊倒。',links:[achievement?{page:'achievements',id,label:'查看首通成就'}:{page:'bosses',id:'f'+floor+'-boss',label:'第 '+floor+' 層頭目'}]});
  }
  for(const [id,name,condition,retention]of [
   ['longLivers','藏壽組','等級榜前 10 名；同等級時，先升到該級者優先。','隨排名自動授予；掉出前 10 名收回，角色倒下後失去。'],
