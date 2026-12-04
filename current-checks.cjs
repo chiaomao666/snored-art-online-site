@@ -5,7 +5,7 @@ assert.equal(D.monsters.length,1010);assert.equal(D.floors.length,75);assert.equ
 assert(D.monsters.every(m=>m.dataStatus==='pending'&&m.exp===null&&m.drops===null));
 assert.equal(D.skills.length,48);assert.equal(D.buffs.length,24);assert.equal(D.skillPaths.length,96);assert.equal(D.talents.length,32);assert.equal(D.talentNodes.length,408);
 assert.equal(D.achievementTitles.length,45);assert.equal(new Set(D.achievementTitles.map(x=>x.titleId)).size,45);assert.equal(D.achievementTitles.filter(x=>x.name.zh!=='...'&&x.desc.zh!=='...').length,37);
-const achievementCatalog=JSON.parse(fs.readFileSync(path.join(__dirname,'achievement-catalog.json'),'utf8'));assert.equal(achievementCatalog.total,479);assert.equal(achievementCatalog.hidden,3);assert.deepEqual(achievementCatalog.counts,{collect:146,hunt:228,boss:81,fun:24});assert.equal(new Set(achievementCatalog.entries.map(x=>x.id)).size,479);assert(achievementCatalog.entries.filter(x=>!x.hidden).every(x=>x.name&&x.desc&&x.rewardText));for(const x of achievementCatalog.entries)for(const k of ['done','current','player','token','password','account'])assert(!Object.hasOwn(x,k));
+const achievementCatalog=JSON.parse(fs.readFileSync(path.join(__dirname,'achievement-catalog.json'),'utf8'));assert.equal(achievementCatalog.total,479);assert.equal(achievementCatalog.hidden,2);assert.deepEqual(achievementCatalog.counts,{collect:146,hunt:228,boss:81,fun:24});assert.equal(new Set(achievementCatalog.entries.map(x=>x.id)).size,479);assert(achievementCatalog.entries.filter(x=>!x.hidden).every(x=>x.name&&x.desc&&x.rewardText));for(const x of achievementCatalog.entries)for(const k of ['done','current','player','token','password','account'])assert(!Object.hasOwn(x,k));
 for(const key of ['items','monsters','areas','skills','buffs','talents'])assert.equal(new Set(D[key].map(x=>x.id)).size,D[key].length,key+' IDs');
 for(const style of D.styles){assert.equal(D.skills.filter(x=>x.style===style.style).length,6);assert.equal(D.buffs.filter(x=>x.style===style.style).length,3);}
 for(const s of D.skills){assert.equal(D.skillPaths.filter(p=>p.skill===s.id).length,2);for(const lv of [1,5,10]){const x=G.skillStats(s,lv);assert(x.multiplier>0&&x.hits>0&&x.cooldownMs>0);}}
@@ -139,7 +139,7 @@ assert.equal(server.data.mechanics.miasmaExperience.contagionAddsExperience,fals
 for(const id of ['fun-bc-tie10','fun-bc-pairs','fun-bc-both'])assert.equal(achievementCatalog.entries.find(x=>x.id===id).hidden,false);
 
 // Player screenshot reveals the floor 25 first-clear survival title.
-const firstClear25=achievementCatalog.entries.find(x=>x.id==='fc-f25');assert.equal(firstClear25.name,'踩過巨仁的攻略組');assert.equal(firstClear25.desc,'第 25 層頭目第一次倒下的時候，活著。');assert.equal(firstClear25.floor,25);assert.equal(firstClear25.hidden,false);assert.equal(firstClear25.titleName,'踩過巨仁的攻略組');assert.equal(firstClear25.rewardText,'稱號「踩過巨仁的攻略組」');assert.equal(firstClear25.stat,null);assert.equal(firstClear25.value,null);for(const id of ['fc-f60'])assert.equal(achievementCatalog.entries.find(x=>x.id===id).hidden,true);
+const firstClear25=achievementCatalog.entries.find(x=>x.id==='fc-f25');assert.equal(firstClear25.name,'踩過巨仁的攻略組');assert.equal(firstClear25.desc,'第 25 層頭目第一次倒下的時候，活著。');assert.equal(firstClear25.floor,25);assert.equal(firstClear25.hidden,false);assert.equal(firstClear25.titleName,'踩過巨仁的攻略組');assert.equal(firstClear25.rewardText,'稱號「踩過巨仁的攻略組」');assert.equal(firstClear25.stat,null);assert.equal(firstClear25.value,null);
 require('./unique-guide-checks.cjs');
 
 // Companion lore includes explicit monster base rewards; keep separate from kill logs.
@@ -160,3 +160,6 @@ assert.equal(D.monsters.find(x=>x.id==='f72-a').name.zh,'黑色海星');assert.e
 
 // Revealed floor 75 first-clear achievement from the game display.
 const firstClear75=achievementCatalog.entries.find(x=>x.id==='fc-f75');assert.equal(firstClear75.hidden,false);assert.equal(firstClear75.name,'走到盡頭的攻略組');assert.equal(firstClear75.desc,'走到了這個世界目前的盡頭。');assert.equal(firstClear75.floor,75);assert.equal(firstClear75.rewardText,'稱號「走到盡頭的攻略組」');assert.equal(firstClear75.stat,null);assert.equal(firstClear75.value,null);
+
+// Revealed floor 60 first-clear achievement from the game display.
+const firstClear60=achievementCatalog.entries.find(x=>x.id==='fc-f60');assert.equal(firstClear60.hidden,false);assert.equal(firstClear60.name,'無路可退的攻略組');assert.equal(firstClear60.desc,'在沒有退路的頭目房間裡，打到了最後。');assert.equal(firstClear60.floor,60);assert.equal(firstClear60.rewardText,'稱號「無路可退的攻略組」');assert.equal(firstClear60.stat,null);assert.equal(firstClear60.value,null);
