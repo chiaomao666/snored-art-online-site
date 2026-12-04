@@ -11,7 +11,7 @@
     "fun": 24
   },
   "total": 479,
-  "hidden": 4,
+  "hidden": 3,
   "entries": [
     {
       "id": "fine-t1",
@@ -12812,20 +12812,21 @@
     {
       "id": "fc-f75",
       "aliases": [],
-      "name": "未公開成就",
-      "desc": "",
+      "name": "走到盡頭的攻略組",
+      "desc": "走到了這個世界目前的盡頭。",
       "cat": "boss",
-      "floor": null,
-      "hidden": true,
+      "floor": 75,
+      "hidden": false,
       "target": null,
       "parts": [],
       "title": null,
-      "titleName": null,
+      "titleName": "走到盡頭的攻略組",
       "stat": null,
       "value": null,
       "displayBonus": null,
       "displayValue": null,
-      "rewardText": null
+      "rewardText": "稱號「走到盡頭的攻略組」",
+      "definitionPrecision": "game-display"
     },
     {
       "id": "ach-bosskill40",
