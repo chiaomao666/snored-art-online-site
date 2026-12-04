@@ -1,12 +1,12 @@
 {
-  "version": "2026-11-29",
-  "sha256": "3b87ca9db9ff30e9bc78d29c01f70a4a27082251057139d8b8be32903c95bb7e",
+  "version": "2026-12-04",
+  "sha256": "0f7473d5821093dc3133e05e4c4acc74bdd9a5ac24eae7670fb28c96415874bf",
   "counts": {
-    "items": 10359,
-    "monsters": 1008,
+    "items": 10375,
+    "monsters": 1010,
     "areas": 598,
     "floors": 75,
-    "sideQuests": 218,
+    "sideQuests": 219,
     "chapters": 94,
     "talents": 32,
     "skills": 48,
@@ -20,11 +20,11 @@
     "serverMonsterHp": 49,
     "bossGuides": 64,
     "floorDropPools": 27,
-    "observedMonsterHp": 244,
-    "observedDropSources": 15356,
-    "monstersWithObservedSkills": 587,
+    "observedMonsterHp": 246,
+    "observedDropSources": 16312,
+    "monstersWithObservedSkills": 635,
     "additionalWorldBosses": 7,
-    "additionalEquipment": 71,
+    "additionalEquipment": 77,
     "legacyMonsterReferences": 446,
     "legacyDropReferences": 8870,
     "additionalStaticEquipment": 0
@@ -40,5 +40,5 @@
     "hidden achievement conditions"
   ],
   "achievementPrecision": "server-json",
-  "serverAsset": "main-CW2JVFOq.js"
+  "serverAsset": "main-CuYLwiav.js"
 }

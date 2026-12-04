@@ -12465,12 +12465,12 @@
       "target": 1,
       "parts": [],
       "title": "boss-f60",
-      "titleName": "...",
+      "titleName": "看穿稜鏡的人",
       "stat": "critDmg",
       "value": 0.01808,
       "displayBonus": "暴擊傷害 +1.808%",
       "displayValue": 0.01808,
-      "rewardText": "暴擊傷害 +1.808% · 稱號「...」"
+      "rewardText": "稱號「看穿稜鏡的人」"
     },
     {
       "id": "boss-f61",
@@ -12665,12 +12665,12 @@
       "target": 1,
       "parts": [],
       "title": "boss-f70",
-      "titleName": "...",
+      "titleName": "骨龍的送葬者",
       "stat": "atkPct",
       "value": 0.00898,
       "displayBonus": "攻擊 +0.898%",
       "displayValue": 0.00898,
-      "rewardText": "攻擊 +0.898% · 稱號「...」"
+      "rewardText": "稱號「骨龍的送葬者」"
     },
     {
       "id": "boss-f71",

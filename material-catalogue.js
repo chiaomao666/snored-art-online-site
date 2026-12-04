@@ -1,10 +1,10 @@
 /* Material catalogue: public definitions, confirmed sources and known recipes. */
 (function(root){'use strict';
- const categories={enhance:'強化材料',stone:'魔石',essence:'千石',omen:'預告籤',ore:'礦石',forge:'斷造材料',food:'料理食材',quest:'任務物品',misc:'其他素材'};
+ const categories={enhance:'強化材料',stone:'魔石',essence:'千石',omen:'預告籤',ore:'礦石',forge:'斷造材料',food:'料理食材',part:'怪物部位',weird:'怪菜',garden:'種田肥料',quest:'任務物品',misc:'其他素材'};
  const text=x=>typeof x==='string'?x:x?.zh||'',complete=x=>!!text(x)&&!/(?:\.{3}|…|[?？]{3})/.test(text(x));
  const label=x=>complete(x?.name)?text(x.name):x?.id||'未取得名稱';
  const included=x=>x.kind==='quest'||x.kind==='material'&&!/^(?:meal|pot)-/.test(x.id);
- function category(x){if(x.kind==='quest')return'quest';const p=x.id.split('-')[0];return({enh:'enhance',craft:'stone',essence:'essence',omen:'omen',ore:'ore',forge:'forge',food:'food',spice:'food',side:'food',bread:'food'})[p]||'misc'}
+ function category(x){if(x.kind==='quest')return'quest';const p=x.id.split('-')[0];return({enh:'enhance',craft:'stone',essence:'essence',omen:'omen',ore:'ore',forge:'forge',food:'food',spice:'food',side:'food',bread:'food',part:'part',weird:'weird',fert:'garden'})[p]||'misc'}
  function buildIndex(D,inherited=new Map()){
   const items=new Map(D.items.map(x=>[x.id,x])),mobs=new Map(D.monsters.map(x=>[x.id,x])),areas=new Map(D.areas.map(x=>[x.id,x])),refs=new Map(),uses=new Map();
   function add(id,r){if(!items.has(id))return;const rows=refs.get(id)||[],key=r.key||[r.kind,r.href,r.label].join('|');if(!rows.some(x=>x.key===key))rows.push({...r,key});refs.set(id,rows)}
@@ -18,6 +18,16 @@
   const space=D.serverGuide?.space;if(space)for(const s of space.entries||[])add(s.itemId,{key:'space:'+s.itemId,kind:'shop',floor:space.floor,href:'#quests?floor='+space.floor,label:'第 '+space.floor+' 層起商店'});
   for(const s of D.serverGuide?.pointShop||[])add(s.id,{key:'point:'+s.id,kind:'points',href:'#quests?type=points',label:'點數商店'});
   function use(id,r){const rows=uses.get(id)||[];if(!rows.some(x=>x.key===r.key))rows.push(r);uses.set(id,rows)}
+  for(const cls of ['beast','bird','scale','plant','undead','human','construct']){
+   const part='part-'+cls,dish='weird-'+cls;if(!items.has(part)||!items.has(dish))continue;
+   add(part,{key:'garden:'+cls,kind:'garden',href:'#systems',label:'田地種植後收成（需先有此部位與肥料）'});
+   add(dish,{key:'kitchen:'+cls,kind:'kitchen',href:'#systems',label:'住屋廚房：'+label(items.get(part))+' ×1 ＋ 肉 ×2'});
+   use(part,{key:'garden-use:'+cls,kind:'garden',href:'#systems',label:'田地種植：部位 ×1、肥料 ×1；成長 12 小時'});
+   use(part,{key:'kitchen-use:'+cls,kind:'kitchen',href:'#systems',label:'下廚：製作'+label(items.get(dish))+'，另需肉 ×2'});
+   use(dish,{key:'weird-eat:'+cls,kind:'food',href:'#systems',label:'對對應類型敵人傷害 +7%、受傷 −5%，持續 1 小時'});
+  }
+  for(const id of ['fert-gold','fert-past'])if(items.has(id))use(id,{key:'fert-use:'+id,kind:'garden',href:'#systems',label:'田地種植每次使用 1 份肥料'});
+  add('fert-gold',{key:'fert-buy',kind:'shop',href:'#systems',label:'住屋購買肥料：每份 30,000 摳'});
   for(const ch of D.chapters){
    const title=complete(ch.title)?text(ch.title):ch.id;
    for(const [i,step]of (ch.steps||[]).entries())if(step.goal?.kind==='collect'){
